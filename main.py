@@ -1,6 +1,23 @@
-def main():
-    print("Hello from test-ai-project!")
+from fastapi import FastAPI, HTTPException, Depends
+from app.schemas.task import TaskCreate, TaskResponse, TaskUpdate, TaskPatch
+from sqlalchemy.orm import Session
+from app.database import get_db
+from app.models.task import Task
+from datetime import datetime
+from app.routers.tasks import router as task_router
+from app.routers.auth import router as auth_router
+
+app = FastAPI()
+
+app.include_router(task_router)
+app.include_router(auth_router)
+
+@app.get("/")
+def root():
+    return {"message": "Hello Raj, FastAPI is working!"}
 
 
-if __name__ == "__main__":
-    main()
+@app.get("/health")
+def health_check():
+    return {"status": "healthy"}
+
