@@ -12,3 +12,9 @@ ALGORITHM = os.getenv("ALGORITHM")
 ACCESS_TOKEN_EXPIRE_HOURS = int(
     os.getenv("ACCESS_TOKEN_EXPIRE_HOURS")
 )
+
+OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY")
+
+AI_BASE_URL = os.getenv("AI_BASE_URL")
+
+AI_MODEL = os.getenv("AI_MODEL")
