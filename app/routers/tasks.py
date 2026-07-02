@@ -40,6 +40,9 @@ def get_tasks(
             "title": t.title,
             "description": t.description,
             "completed": t.completed,
+            "task_date": str(t.task_date),
+            "start_time": str(t.start_time),
+            "end_time": str(t.end_time),
         }
         for t in tasks
     ]), ex=300)  

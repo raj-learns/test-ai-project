@@ -1,12 +1,5 @@
-import redis
+from app.redis_client import redis_client
 import json
-
-redis_client = redis.Redis(
-    host="localhost",
-    port=6379,
-    decode_responses=True,
-)
-
 
 def save_message(session_id: str, role: str, content: str):
     key = f"chat:{session_id}"
