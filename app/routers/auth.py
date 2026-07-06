@@ -87,6 +87,7 @@ def login(
     return {
         "access_token": access_token,
         "token_type": "bearer",
+        "user": db_user,
     }
     
 @router.get("/admin-test")

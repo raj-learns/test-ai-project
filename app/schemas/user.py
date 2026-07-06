@@ -18,6 +18,7 @@ class UserResponse(BaseModel):
     name: str
     email: str
     created_at: datetime
+    role: str
 
     model_config = {
         "from_attributes": True
@@ -26,3 +27,4 @@ class UserResponse(BaseModel):
 class Token(BaseModel):
     access_token: str
     token_type: str
+    user: UserResponse

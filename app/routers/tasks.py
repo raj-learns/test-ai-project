@@ -17,7 +17,7 @@ router = APIRouter()
 def get_tasks(
     completed: bool | None = None,
     skip: int = 0,
-    limit: int = 10,
+    limit: int = 100,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user)
 ):
